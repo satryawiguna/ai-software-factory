@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-async.schema.json",
+  "title": "Async API Specification — AES-ASYNC v1.0.0",
+  "description": "Validates Async/Event API Specification artifacts against AES-ASYNC specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "event_design_principles": { "type": "object" },
+            "channels_topics": { "type": "object" },
+            "event_catalog": { "type": "object" },
+            "delivery_guarantees": { "type": "object" }
+          },
+          "required": [
+            "event_design_principles",
+            "channels_topics",
+            "event_catalog",
+            "delivery_guarantees"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

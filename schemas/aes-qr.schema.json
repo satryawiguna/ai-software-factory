@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-qr.schema.json",
+  "title": "Quality Report — AES-QR v1.0.0",
+  "description": "Validates Quality Report artifacts against AES-QR specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "review_summary": { "type": "object" },
+            "validation_summary": { "type": "object" },
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "Completeness",
+                      "Accuracy",
+                      "Consistency",
+                      "Traceability",
+                      "Clarity",
+                      "Maintainability",
+                      "Security",
+                      "Performance",
+                      "Testability",
+                      "Documentation"
+                    ]
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": ["Critical", "Major", "Minor", "Suggestion"]
+                  },
+                  "description": { "type": "string" },
+                  "location": { "type": "string" },
+                  "recommendation": { "type": "string" }
+                },
+                "required": ["id", "category", "severity", "description"]
+              }
+            },
+            "risks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "description": { "type": "string" },
+                  "impact": {
+                    "type": "string",
+                    "enum": ["High", "Medium", "Low"]
+                  },
+                  "likelihood": {
+                    "type": "string",
+                    "enum": ["High", "Medium", "Low"]
+                  },
+                  "mitigation": { "type": "string" }
+                },
+                "required": ["id", "description", "impact", "likelihood"]
+              }
+            },
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "finding_ref": { "type": "string" },
+                  "recommendation": { "type": "string" },
+                  "priority": {
+                    "type": "string",
+                    "enum": ["High", "Medium", "Low"]
+                  },
+                  "owner": { "type": "string" }
+                },
+                "required": ["id", "recommendation", "priority"]
+              }
+            },
+            "quality_scores": {
+              "type": "object",
+              "properties": {
+                "completeness": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "accuracy": { "type": "integer", "minimum": 1, "maximum": 5 },
+                "consistency": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "traceability": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "clarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+                "maintainability": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "security_impact": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "performance_impact": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "testability": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "documentation_quality": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              },
+              "required": ["completeness", "consistency", "clarity"]
+            },
+            "decision": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string",
+                  "enum": [
+                    "Approved",
+                    "Approved with Recommendations",
+                    "Revision Required",
+                    "Rejected"
+                  ]
+                },
+                "conditions": { "type": "string" },
+                "required_revisions": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "deadline": { "type": "string" }
+              },
+              "required": ["decision"]
+            }
+          },
+          "required": [
+            "review_summary",
+            "validation_summary",
+            "findings",
+            "quality_scores",
+            "decision"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

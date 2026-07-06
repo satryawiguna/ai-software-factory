@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-test.schema.json",
+  "title": "Test Plan — AES-TEST v1.0.0",
+  "description": "Validates Test Plan artifacts against AES-TEST specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "testing_scope": { "type": "object" },
+            "test_levels": { "type": "object" },
+            "test_cases": { "type": "object" },
+            "integration_test_cases": { "type": "object" },
+            "e2e_scenarios": { "type": "object" },
+            "performance_testing": { "type": "object" },
+            "security_testing": { "type": "object" },
+            "test_environment_data": { "type": "object" },
+            "regression_strategy": { "type": "object" },
+            "entry_exit_criteria": { "type": "object" }
+          },
+          "required": [
+            "testing_scope",
+            "test_levels",
+            "test_cases",
+            "test_environment_data",
+            "entry_exit_criteria"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-db.schema.json",
+  "title": "Database Design — AES-DB v1.0.0",
+  "description": "Validates Database Design artifacts against AES-DB specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "entities_relationships": { "type": "object" },
+            "table_definitions": { "type": "object" },
+            "primary_foreign_keys": { "type": "object" },
+            "index_strategy": { "type": "object" },
+            "constraints": { "type": "object" },
+            "migration_strategy": { "type": "object" },
+            "data_types_conventions": { "type": "object" },
+            "performance_considerations": { "type": "object" },
+            "security": { "type": "object" },
+            "seed_data": { "type": "object" }
+          },
+          "required": [
+            "entities_relationships",
+            "table_definitions",
+            "primary_foreign_keys",
+            "index_strategy",
+            "migration_strategy",
+            "data_types_conventions"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-ui.schema.json",
+  "title": "UI/UX Specification — AES-UI v1.0.0",
+  "description": "Validates UI/UX Specification artifacts against AES-UI specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "user_flows": { "type": "object" },
+            "screen_catalog": { "type": "object" },
+            "component_hierarchy": { "type": "object" },
+            "states": { "type": "object" },
+            "design_tokens": { "type": "object" },
+            "accessibility": { "type": "object" },
+            "responsive_behavior": { "type": "object" },
+            "validation_error_patterns": { "type": "object" },
+            "navigation_routing": { "type": "object" },
+            "performance_budgets": { "type": "object" }
+          },
+          "required": [
+            "user_flows",
+            "screen_catalog",
+            "component_hierarchy",
+            "states",
+            "design_tokens",
+            "accessibility",
+            "responsive_behavior",
+            "validation_error_patterns",
+            "navigation_routing"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

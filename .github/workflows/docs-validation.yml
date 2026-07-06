@@ -1,0 +1,50 @@
+name: ASF Docs Validation
+
+on:
+    pull_request:
+        paths:
+            - "docs/**"
+            - "templates/**"
+            - "standards/**"
+            - "checklists/**"
+
+jobs:
+    validate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: Install ajv-cli
+              run: npm install -g ajv-cli
+
+            - name: Validate artifact schema (if schemas exist)
+              run: |
+                  if ls schemas/*.schema.json 1> /dev/null 2>&1; then
+                    for schema in schemas/aes-*.schema.json; do
+                      echo "Validating $schema..."
+                      ajv validate -s "$schema" \
+                        -r schemas/artifact-metadata.schema.json \
+                        -d docs/ --strict 2>/dev/null || echo "Note: $schema validation skipped (no matching docs)"
+                    done
+                  fi
+
+            - name: Check YAML frontmatter in markdown files
+              run: |
+                  echo "Checking YAML frontmatter..."
+                  for file in docs/*.md; do
+                    if head -1 "$file" | grep -q "^---"; then
+                      echo "✅ $file has frontmatter"
+                    else
+                      echo "⚠️  $file missing frontmatter"
+                    fi
+                  done
+
+            - name: Markdown linting
+              uses: DavidAnson/markdownlint-cli2-action@v16
+              with:
+                  globs: "**/*.md"

@@ -137,15 +137,22 @@ Each agent has defined responsibilities, inputs, outputs, and quality gates.
 ```
 ai-software-factory/
 │
-├── docs/
-├── templates/
-├── agents/
-├── prompts/
-├── workflows/
-├── standards/
-├── checklists/
-├── examples/
-├── knowledge/
+├── docs/              ← Foundation: vision, principles, lifecycle, meta-model
+├── standards/         ← AES specs, versioning, project adaptation guides
+├── schemas/           ← JSON Schemas for machine-validatable artifact checks
+├── templates/         ← Markdown artifact templates implementing AES specs
+├── agents/            ← 12 AI agent role definitions + consolidation guide
+├── prompts/           ← Reusable prompt libraries per role
+├── checklists/        ← 9 quality gate checklists (Gate 1-9)
+├── contracts/         ← Agent handoff protocols and artifact dependency maps
+├── workflows/         ← 12 lifecycle workflows + orchestration + gate execution
+├── knowledge/         ← Reusable patterns across 6 domains
+├── tools/             ← Shell automation scripts
+├── playbooks/         ← Scenario runbooks (new project, migration, etc.)
+├── examples/          ← Reference implementations (SaaS, API Service)
+├── assets/            ← Mermaid architecture diagrams
+├── integrations/      ← Platform adapters (Claude, Cursor, Windsurf)
+├── .github/           ← Copilot agents, prompts, skills, CI workflow
 └── README.md
 ```
 
@@ -155,39 +162,74 @@ ai-software-factory/
 
 ## docs/
 
-Project philosophy, standards, architecture, and framework documentation.
-
-## templates/
-
-Reusable document templates including PRDs, architecture documents, API specifications, database designs, testing plans, deployment guides, and more.
-
-## agents/
-
-Definitions of every AI engineering role including responsibilities, workflows, deliverables, and quality gates.
-
-## prompts/
-
-Reusable prompt libraries for each AI agent.
-
-## workflows/
-
-Step-by-step engineering workflows describing how AI agents collaborate throughout the software development lifecycle.
+Project philosophy, standards, architecture, and framework documentation — 8 foundational documents including the Meta Model, Vision, Principles, Development Lifecycle, Artifact-Driven Development (ADD), Canonical Project Structure, Engineering Role Architecture, and Quality Gates.
 
 ## standards/
 
-Engineering standards including naming conventions, coding guidelines, architectural principles, security practices, and documentation standards.
+Engineering standards: 10 AES specifications (AES-PRD, AES-ARCH, AES-DB, AES-API, AES-ASYNC, AES-UI, AES-PLAN, AES-TEST, AES-DEPLOY, AES-QR) defining required artifact structure, plus document versioning conventions and project adaptation guidelines for different team sizes.
+
+## schemas/
+
+JSON Schema (2020-12) definitions for machine validation of every artifact type. Includes a shared `artifact-metadata.schema.json` reused via `$ref` by all artifact schemas. See `schemas/README.md` for validation commands.
+
+## templates/
+
+Reusable document templates including PRDs, architecture documents, API specifications, database designs, UI/UX specifications, implementation plans, test plans, deployment guides, quality reports, discovery reports, and architecture decision records (ADRs).
+
+## agents/
+
+Definitions of all 12 AI engineering roles: Product Manager, Business Analyst, Solution Architect, Database Architect, API Architect, UX Designer, Frontend Lead, Backend Lead, QA Lead, Security Lead, DevOps Lead, Technical Writer. Each includes mission, responsibilities, inputs/outputs, workflow, quality gates, and collaboration rules. Includes a role consolidation guide for smaller teams.
+
+## prompts/
+
+Reusable prompt libraries for each AI agent, organized by task: generate PRD, review PRD, conduct discovery, design architecture, document ADRs, design database, design API, design UI/UX, plan frontend, plan backend, generate test plan, produce quality report, security review, and plan deployment.
+
+## workflows/
+
+Step-by-step engineering workflows for all 12 lifecycle phases (Discovery → Requirements → Architecture → Database → API → UX → Planning → Development → QA → Deployment → Monitoring → Continuous Improvement), plus agent handoff orchestration and quality gate execution procedures.
+
+## standards/models/
+
+AES specifications organized by domain: `requirements/` (PRD), `architecture/` (ARCH, DB, API, ASYNC), `products/` (UI), `planning/` (PLAN), `validation/` (TEST, QR), `operations/` (DEPLOY).
 
 ## checklists/
 
-Quality assurance checklists used before progressing to the next development stage.
+Quality assurance checklists for each of the 9 quality gates. Each checklist includes completeness, accuracy, consistency, traceability, and security/performance criteria specific to the artifact being reviewed.
 
-## examples/
+## contracts/
 
-Reference implementations demonstrating how ASF should be applied to real-world projects.
+Formal interface contracts: Agent Handoff Protocol (how agents pass artifacts), Artifact Dependency Matrix (ordered dependency map with parallel work opportunities), and Quality Gate Interface (standardized gate execution input/output).
 
 ## knowledge/
 
-A growing engineering knowledge base containing reusable patterns, best practices, architectural decisions, technology references, implementation guides, and lessons learned.
+A growing engineering knowledge base containing 26+ entries across 6 domains:
+
+- **Architecture**: Microservices, Clean Architecture, CQRS/ES, API Gateway, DDD Context Mapping, C4 Conventions, ADR Tooling
+- **API**: REST Conventions, Error Handling, Auth Patterns, Async Patterns
+- **Database**: Data Modeling, Indexing Strategies, Migration Strategies, Sharding/Partitioning
+- **Security**: OWASP Top 10, Auth Strategies, Secrets Management, Secure Coding
+- **Technologies**: Frontend Stacks, Backend Stacks, Databases
+- **Implementation**: Testing Strategies, CI/CD Patterns, Observability, DDD Patterns
+
+## tools/
+
+Shell automation scripts: `init-project.sh` (bootstrap new ASF project), `validate-artifact.sh` (validate against JSON Schema), `generate-quality-report.sh` (scaffold quality report), `create-agent-prompt.sh` (scaffold new prompt).
+
+## playbooks/
+
+Scenario runbooks for common situations: new project startup, adding a feature to an existing project, migrating an existing codebase to ASF, and rapid prototyping.
+
+## examples/
+
+Reference implementations demonstrating ASF applied to different project types: SaaS Platform (standard tier, full lifecycle) and API Service (small team, fast-path with combined gates).
+
+## assets/
+
+Mermaid diagram visualizations: development lifecycle, meta-model relationships, agent architecture, quality gate flow, and artifact lifecycle state machine.
+
+## integrations/
+
+Platform-specific configuration files for using ASF with different AI coding assistants: Claude Code (`CLAUDE.md`), Cursor (`.cursorrules`), and Windsurf (`.windsurfrules`). Canonical content lives in `agents/` and `prompts/`; platform files reference it.
 
 ---
 

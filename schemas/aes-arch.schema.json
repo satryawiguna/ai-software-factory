@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-arch.schema.json",
+  "title": "Architecture Document — AES-ARCH v1.0.0",
+  "description": "Validates Architecture Document artifacts against AES-ARCH specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "goals_constraints": { "type": "object" },
+            "system_context": { "type": "object" },
+            "container_architecture": { "type": "object" },
+            "component_architecture": { "type": "object" },
+            "technology_stack": { "type": "object" },
+            "data_architecture": { "type": "object" },
+            "integration_architecture": { "type": "object" },
+            "security_architecture": { "type": "object" },
+            "deployment_architecture": { "type": "object" },
+            "scalability_strategy": { "type": "object" },
+            "performance_considerations": { "type": "object" },
+            "disaster_recovery": { "type": "object" },
+            "monitoring_observability": { "type": "object" },
+            "architecture_decisions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "context": { "type": "string" },
+                  "decision": { "type": "string" },
+                  "alternatives_considered": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "consequences": {
+                    "type": "object",
+                    "properties": {
+                      "positive": {
+                        "type": "array",
+                        "items": { "type": "string" }
+                      },
+                      "negative": {
+                        "type": "array",
+                        "items": { "type": "string" }
+                      },
+                      "neutral": {
+                        "type": "array",
+                        "items": { "type": "string" }
+                      }
+                    }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["Proposed", "Accepted", "Deprecated", "Superseded"]
+                  }
+                },
+                "required": ["id", "title", "context", "decision", "status"]
+              }
+            },
+            "tradeoffs_risks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "issue": { "type": "string" },
+                  "impact": { "type": "string" },
+                  "mitigation": { "type": "string" }
+                },
+                "required": ["issue", "impact", "mitigation"]
+              }
+            }
+          },
+          "required": [
+            "goals_constraints",
+            "system_context",
+            "container_architecture",
+            "technology_stack",
+            "security_architecture",
+            "architecture_decisions",
+            "tradeoffs_risks"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

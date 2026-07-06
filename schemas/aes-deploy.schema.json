@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-deploy.schema.json",
+  "title": "Deployment Guide — AES-DEPLOY v1.0.0",
+  "description": "Validates Deployment Guide artifacts against AES-DEPLOY specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "infrastructure_overview": { "type": "object" },
+            "ci_cd_pipeline": { "type": "object" },
+            "environment_configuration": { "type": "object" },
+            "build_package": { "type": "object" },
+            "deployment_process": { "type": "object" },
+            "monitoring_observability": { "type": "object" },
+            "backup_recovery": { "type": "object" },
+            "incident_response": { "type": "object" },
+            "security_compliance": { "type": "object" },
+            "release_process": { "type": "object" }
+          },
+          "required": [
+            "infrastructure_overview",
+            "ci_cd_pipeline",
+            "environment_configuration",
+            "build_package",
+            "deployment_process",
+            "monitoring_observability",
+            "backup_recovery",
+            "incident_response",
+            "security_compliance"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

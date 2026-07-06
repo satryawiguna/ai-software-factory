@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-prd.schema.json",
+  "title": "PRD Artifact — AES-PRD v1.0.0",
+  "description": "Validates Product Requirements Document artifacts against AES-PRD specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "description": "PRD content sections",
+          "properties": {
+            "executive_summary": { "$ref": "#/$defs/executive_summary" },
+            "business_objectives": { "$ref": "#/$defs/business_objectives" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "stakeholders": { "$ref": "#/$defs/stakeholders" },
+            "user_personas": { "$ref": "#/$defs/user_personas" },
+            "user_stories": { "$ref": "#/$defs/user_stories" },
+            "functional_requirements": {
+              "$ref": "#/$defs/functional_requirements"
+            },
+            "acceptance_criteria": { "$ref": "#/$defs/acceptance_criteria" },
+            "non_functional_requirements": {
+              "$ref": "#/$defs/non_functional_requirements"
+            },
+            "business_rules": { "$ref": "#/$defs/business_rules" },
+            "assumptions_constraints": {
+              "$ref": "#/$defs/assumptions_constraints"
+            },
+            "risks_mitigations": { "$ref": "#/$defs/risks_mitigations" },
+            "data_requirements": { "$ref": "#/$defs/data_requirements" },
+            "dependencies": { "$ref": "#/$defs/dependencies" },
+            "glossary": { "$ref": "#/$defs/glossary" }
+          },
+          "required": [
+            "executive_summary",
+            "business_objectives",
+            "scope",
+            "user_personas",
+            "user_stories",
+            "functional_requirements",
+            "acceptance_criteria",
+            "non_functional_requirements",
+            "assumptions_constraints",
+            "glossary"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ],
+  "$defs": {
+    "executive_summary": {
+      "type": "object",
+      "description": "Executive Summary section",
+      "properties": {
+        "problem_statement": { "type": "string" },
+        "proposed_solution": { "type": "string" },
+        "business_value": { "type": "string" },
+        "target_audience": { "type": "string" },
+        "success_criteria_summary": { "type": "string" }
+      },
+      "required": ["problem_statement", "proposed_solution", "business_value"]
+    },
+    "business_objectives": {
+      "type": "array",
+      "description": "Business objectives with KPIs and targets",
+      "items": {
+        "type": "object",
+        "properties": {
+          "goal": { "type": "string" },
+          "kpi": { "type": "string" },
+          "target": { "type": "string" },
+          "timeframe": { "type": "string" }
+        },
+        "required": ["goal", "kpi", "target"]
+      },
+      "minItems": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "in_scope": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mvp_boundaries": { "type": "string" }
+      },
+      "required": ["in_scope"]
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "interest": { "type": "string" },
+          "influence": { "type": "string", "enum": ["High", "Medium", "Low"] },
+          "engagement_strategy": { "type": "string" }
+        },
+        "required": ["name", "interest", "influence"]
+      }
+    },
+    "user_personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "goals": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "pain_points": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "proficiency": {
+            "type": "string",
+            "enum": ["Low", "Medium", "High"]
+          },
+          "usage_pattern": { "type": "string" }
+        },
+        "required": ["id", "name", "role", "goals"]
+      },
+      "minItems": 1
+    },
+    "user_stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^US-\\d+$" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "as_a": { "type": "string" },
+          "i_want": { "type": "string" },
+          "so_that": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["Must Have", "Should Have", "Could Have", "Won't Have"]
+          }
+        },
+        "required": ["id", "title", "as_a", "i_want", "so_that", "priority"]
+      },
+      "minItems": 1
+    },
+    "functional_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^FR-\\d+$" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["Must Have", "Should Have", "Could Have", "Won't Have"]
+          },
+          "traceability": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "quality_criteria": {
+            "type": "object",
+            "description": "IEEE 29148 requirement quality assessment",
+            "properties": {
+              "necessary": { "type": "boolean" },
+              "unambiguous": { "type": "boolean" },
+              "complete": { "type": "boolean" },
+              "consistent": { "type": "boolean" },
+              "feasible": { "type": "boolean" },
+              "verifiable": { "type": "boolean" },
+              "traceable": { "type": "boolean" }
+            }
+          }
+        },
+        "required": ["id", "title", "description", "priority"]
+      },
+      "minItems": 1
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "user_story_id": { "type": "string" },
+          "scenario": { "type": "string" },
+          "given": { "type": "string" },
+          "when": { "type": "string" },
+          "then": { "type": "string" },
+          "type": { "type": "string", "enum": ["Happy", "Error", "Edge"] }
+        },
+        "required": ["id", "user_story_id", "given", "when", "then"]
+      }
+    },
+    "non_functional_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^NFR-\\d+$" },
+          "category": {
+            "type": "string",
+            "enum": [
+              "Performance",
+              "Scalability",
+              "Security",
+              "Availability",
+              "Usability",
+              "Reliability",
+              "Maintainability",
+              "Compliance"
+            ]
+          },
+          "description": { "type": "string" },
+          "target_metric": { "type": "string" },
+          "priority": {
+            "type": "string",
+            "enum": ["Must Have", "Should Have", "Could Have"]
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "description",
+          "target_metric",
+          "priority"
+        ]
+      }
+    },
+    "business_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^BR-\\d+$" },
+          "description": { "type": "string" },
+          "source": { "type": "string" },
+          "trigger": { "type": "string" }
+        },
+        "required": ["id", "description"]
+      }
+    },
+    "assumptions_constraints": {
+      "type": "object",
+      "properties": {
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "impact_if_wrong": { "type": "string" }
+            },
+            "required": ["id", "description"]
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "rationale": { "type": "string" }
+            },
+            "required": ["id", "description", "rationale"]
+          }
+        }
+      }
+    },
+    "risks_mitigations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^R-\\d+$" },
+          "description": { "type": "string" },
+          "impact": { "type": "string", "enum": ["High", "Medium", "Low"] },
+          "probability": {
+            "type": "string",
+            "enum": ["High", "Medium", "Low"]
+          },
+          "mitigation": { "type": "string" },
+          "contingency": { "type": "string" },
+          "owner": { "type": "string" }
+        },
+        "required": ["id", "description", "impact", "probability", "mitigation"]
+      },
+      "minItems": 1
+    },
+    "data_requirements": {
+      "type": "object",
+      "properties": {
+        "key_entities": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "data_retention": { "type": "string" },
+        "data_migration": { "type": "string" },
+        "integration_data_flows": { "type": "string" }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "required": ["name", "type"]
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "term": { "type": "string" },
+          "definition": { "type": "string" }
+        },
+        "required": ["term", "definition"]
+      },
+      "minItems": 1
+    }
+  }
+}

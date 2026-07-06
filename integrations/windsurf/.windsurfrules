@@ -1,0 +1,41 @@
+# AI Software Factory — Windsurf Rules
+
+This project follows the AI Software Factory (ASF) framework.
+
+## Project Structure
+
+- `docs/` — Engineering artifacts (PRD, Architecture, DB, API, UI specs)
+- `agents/` — AI role definitions
+- `prompts/` — Reusable prompts per role
+- `templates/` — Artifact templates
+- `checklists/` — Quality gate checklists (Gate 1-9)
+- `schemas/` — JSON Schemas for artifact validation
+- `contracts/` — Agent handoff protocols
+
+## Engineering Principles
+
+1. PRD First — No implementation before approved PRD
+2. Architecture Before Code — Architecture defined before implementation
+3. API First — Interfaces designed before services
+4. AI First Draft — AI generates first version; humans approve
+5. Quality Gates — Every phase ends with formal review
+6. Documentation as Code — Docs version-controlled
+
+## Quality Gates
+
+- Gate 1: Discovery Review
+- Gate 2: PRD Review
+- Gate 3: Architecture Review
+- Gate 4: Database Review
+- Gate 5: API Review
+- Gate 6: UI/UX Review
+- Gate 7: Implementation Review
+- Gate 8: QA Review
+- Gate 9: Deployment Review
+
+## Key Directories
+
+- `templates/` — Use these for artifact generation
+- `prompts/` — Reference these for role-specific instructions
+- `checklists/` — Use these for quality gate execution
+- `agents/` — Agent definitions with responsibilities and workflows

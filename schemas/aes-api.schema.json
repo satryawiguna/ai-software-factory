@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-api.schema.json",
+  "title": "API Specification — AES-API v1.0.0",
+  "description": "Validates API Specification artifacts against AES-API specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "design_principles": { "type": "object" },
+            "authentication_authorization": { "type": "object" },
+            "base_url_versioning": { "type": "object" },
+            "endpoint_catalog": { "type": "object" },
+            "request_response_schemas": { "type": "object" },
+            "error_handling": { "type": "object" },
+            "pagination_filtering": { "type": "object" },
+            "rate_limiting": { "type": "object" },
+            "webhooks_events": { "type": "object" }
+          },
+          "required": [
+            "design_principles",
+            "authentication_authorization",
+            "base_url_versioning",
+            "endpoint_catalog",
+            "request_response_schemas",
+            "error_handling",
+            "pagination_filtering",
+            "rate_limiting"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

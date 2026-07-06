@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asf.example.com/schemas/aes-plan.schema.json",
+  "title": "Implementation Plan — AES-PLAN v1.0.0",
+  "description": "Validates Implementation Plan artifacts against AES-PLAN specification.",
+  "allOf": [
+    { "$ref": "artifact-metadata.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "sections": {
+          "type": "object",
+          "properties": {
+            "implementation_overview": { "type": "object" },
+            "folder_structure": { "type": "object" },
+            "implementation_phases": { "type": "object" },
+            "task_breakdown": { "type": "object" },
+            "testing_strategy": { "type": "object" }
+          },
+          "required": [
+            "implementation_overview",
+            "implementation_phases",
+            "task_breakdown"
+          ]
+        }
+      },
+      "required": ["sections"]
+    }
+  ]
+}

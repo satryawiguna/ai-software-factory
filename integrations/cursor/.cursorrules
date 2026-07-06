@@ -1,0 +1,48 @@
+# AI Software Factory — Cursor Rules
+
+This project follows the AI Software Factory (ASF) framework.
+
+## Project Structure
+
+- `docs/` — Engineering artifacts (PRD, Architecture, DB Design, etc.)
+- `agents/` — AI role definitions (reference for context)
+- `prompts/` — Reusable prompts per role
+- `templates/` — Artifact templates implementing AES specs
+- `checklists/` — Quality gate checklists (Gate 1-9)
+- `schemas/` — JSON Schemas for artifact validation
+- `contracts/` — Agent handoff protocols and dependency maps
+
+## Engineering Rules
+
+1. PRD First — No implementation before an approved PRD
+2. Architecture Before Code — System architecture defined before any implementation
+3. API First — Interfaces designed before services
+4. Quality Gates — Every phase ends with formal review (Gate 1-9)
+5. Documentation as Code — Docs version-controlled, evolve with project
+
+## Key Artifact Locations
+
+| Artifact         | Location                   | Spec       |
+| ---------------- | -------------------------- | ---------- |
+| PRD              | `docs/PRD.md`              | AES-PRD    |
+| Architecture     | `docs/architecture.md`     | AES-ARCH   |
+| Database Design  | `docs/database-design.md`  | AES-DB     |
+| API Spec         | `api/openapi.yaml`         | AES-API    |
+| UI Spec          | `docs/ui-specification.md` | AES-UI     |
+| Test Plan        | `docs/test-plan.md`        | AES-TEST   |
+| Deployment Guide | `docs/deployment-guide.md` | AES-DEPLOY |
+
+## Prompts
+
+Reference prompts in `prompts/` for task-specific instructions:
+
+- `prompts/pm-generate-prd.md` — When writing PRDs
+- `prompts/arch-design-system.md` — When designing architecture
+- `prompts/dba-design-database.md` — When designing database schemas
+- `prompts/api-design-api.md` — When designing APIs
+- `prompts/ux-design-ui.md` — When designing UIs
+- `prompts/qa-test-plan.md` — When planning testing
+
+## Quality Gates
+
+See `checklists/` for gate-specific criteria. Every artifact must pass its gate before downstream consumption.
